@@ -1,0 +1,20 @@
+[project]
+name = "ameowzon-orchestration"
+version = "0.1.0"
+description = "GA4 파이프라인을 매일 돌리는 Airflow (analytics_ga4 dbt 프로젝트)"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "apache-airflow>=3.0,<4",
+    "apache-airflow-providers-standard",
+    "apache-airflow-providers-google",
+    "apache-airflow-providers-slack",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+# include/ga4_pipeline 과 dags/ 를 테스트에서 import 할 수 있게 한다
+pythonpath = ["include", "dags"]
