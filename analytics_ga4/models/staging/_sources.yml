@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: ga4
+    database: "{{ env_var('GCP_PROJECT') }}"
+    schema: "{{ env_var('GA4_DATASET') }}"
+    tables:
+      - name: events 
+        identifier: "events_*"

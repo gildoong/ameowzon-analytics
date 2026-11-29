@@ -1,0 +1,4 @@
+user_id,role,generation,is_analyzed,joined_date
+family_mom,mom,parent,true,2026-10-13
+family_dad,dad,parent,true,2026-10-13
+family_sister,sister,child,true,2026-10-20

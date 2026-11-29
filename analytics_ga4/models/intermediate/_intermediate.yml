@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_diaries
+    description: "성공한 일기 1건 = 1행. 가족 명단에 있는 계정만 포함"
+    columns:
+      - name: diary_key
+        description: "작성자_날짜. 하루 1건 규칙 때문에 일기를 유일하게 가리킴"
+        data_tests:
+          - unique
+          - not_null
+      - name: author_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_family_members')
+                field: user_id

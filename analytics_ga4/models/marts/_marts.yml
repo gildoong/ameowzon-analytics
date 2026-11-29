@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fct_member_daily
+    description: "멤버 × 날짜. 일기 작성과 발도장 반응. Tableau 연결용"
+    columns:
+      - name: member_day_key
+        data_tests:
+          - unique
+          - not_null
+      - name: user_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('seed_family_members')
+                field: user_id
+  - name: fct_family_daily
+    description: "날짜별 가족 전체 지표. 일기 수 대비 반응 비교용"
+    columns:
+      - name: activity_date
+        data_tests:
+          - unique
+          - not_null
+  - name: fct_diary_participation
+    description: "일기 × 반응할 수 있는 가족. reacted는 그 일기에 반응했는지"
+    columns:
+      - name: participation_key
+        data_tests:
+          - unique
+          - not_null
+      - name: period
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['pre', 'transition', 'post']
+  - name: fct_diary_posting_daily
+    description: "멤버 × 날짜 서버 기준 일기 작성 여부. 리워드 전후 비교용"
+    columns:
+      - name: member_day_key
+        data_tests:
+          - unique
+          - not_null
+      - name: period
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['pre', 'transition', 'post']
+  - name: fct_diary_upload_daily
+    columns:
+      - name: upload_date
+        data_tests: [unique, not_null]
+
+  - name: fct_notification_daily
+    columns:
+      - name: user_day_key
+        data_tests: [unique, not_null]

@@ -1,0 +1,8 @@
+
+target/
+dbt_packages/
+logs/
+# 실제 데이터 seed (서버 갱신 스크립트가 매일 덮어쓴다). 형식은 seeds_sample/ 참고
+seeds/*.csv
+.user.yml
+.env

@@ -1,0 +1,14 @@
+analytics_ga4:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT') }}"
+      dataset: dbt_dev
+      location: asia-northeast3
+      threads: 4
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      priority: interactive
+      maximum_bytes_billed: 1000000000
